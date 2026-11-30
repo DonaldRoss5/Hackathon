@@ -13,8 +13,7 @@ function App() {
       <h1>Park Finder</h1>
       <p>A family planning a road trip needs to know which national parks are in the states they'll drive through because there are 62 parks spread across 31 states and territories. My page will let you type a state and show the parks there.</p>
       <p>{error}</p>
-      <RecordCard record={records[0]} />
-      <RecordCard record={records[1]} />
+      {records.map((record) => <RecordCard key={record.id} record={record} />)}
     </div>
   )
 }
