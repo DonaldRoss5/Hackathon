@@ -2,6 +2,7 @@ import { useState } from "react";
 import useFetchData from "./useFetchData.js";
 import RecordCard from "./RecordCard.jsx";
 import Details from "./Details.jsx";
+import "./App.css";
 
 function App() {
   const { records, loading, error } = useFetchData(

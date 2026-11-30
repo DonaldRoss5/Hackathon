@@ -109,3 +109,12 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 } */
+
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #646461;
+  padding: 16px;
+  margin: 12px 0;
+}
