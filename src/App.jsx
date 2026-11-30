@@ -1,12 +1,14 @@
 import { useState } from "react";
 import useFetchData from "./useFetchData.js";
 import RecordCard from "./RecordCard.jsx";
+import Details from "./Details.jsx";
 
 function App() {
   const { records, loading, error } = useFetchData(
     "https://student-data-api.donaldwross24.workers.dev/api/v1/datasets/national-parks/records?limit=100",
   );
   const [query, setQuery] = useState("");
+  const [chosenId, setChosenId] = useState("");
 
   const search = () => {
     setQuery(document.querySelector("#query").value);
@@ -19,6 +21,7 @@ function App() {
   const shown = records.filter((record) =>
     record.Location.toLowerCase().includes(query.toLowerCase()),
   );
+  const chosen = records.find((record) => record.id === chosenId);
 
   return (
     <div>
@@ -32,8 +35,9 @@ function App() {
       <p>{error}</p>
       <input type="text" id="query" placeholder="Search a state" />
       <button onClick={search}>Search</button>
+      <Details record={chosen} />
       {shown.map((record) => (
-        <RecordCard key={record.id} record={record} />
+        <RecordCard key={record.id} record={record} onChoose={setChosenId} />
       ))}
     </div>
   );
