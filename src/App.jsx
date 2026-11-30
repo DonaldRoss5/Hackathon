@@ -1,21 +1,42 @@
-import useFetchData from './useFetchData.js'
-import RecordCard from './RecordCard.jsx'
+import { useState } from "react";
+import useFetchData from "./useFetchData.js";
+import RecordCard from "./RecordCard.jsx";
 
 function App() {
-  const { records, loading, error } = useFetchData("https://student-data-api.donaldwross24.workers.dev/api/v1/datasets/national-parks/records?limit=100")
+  const { records, loading, error } = useFetchData(
+    "https://student-data-api.donaldwross24.workers.dev/api/v1/datasets/national-parks/records?limit=100",
+  );
+  const [query, setQuery] = useState("");
+
+  const search = () => {
+    setQuery(document.querySelector("#query").value);
+  };
 
   if (loading) {
-    return <p>Loading…</p>
+    return <p>Loading…</p>;
   }
+
+  const shown = records.filter((record) =>
+    record.Location.toLowerCase().includes(query.toLowerCase()),
+  );
 
   return (
     <div>
       <h1>Park Finder</h1>
-      <p>A family planning a road trip needs to know which national parks are in the states they'll drive through because there are 62 parks spread across 31 states and territories. My page will let you type a state and show the parks there.</p>
+      <p>
+        A family planning a road trip needs to know which national parks are in
+        the states they'll drive through because there are 62 parks spread
+        across 31 states and territories. My page will let you type a state and
+        show the parks there.
+      </p>
       <p>{error}</p>
-      {records.map((record) => <RecordCard key={record.id} record={record} />)}
+      <input type="text" id="query" placeholder="Search a state" />
+      <button onClick={search}>Search</button>
+      {shown.map((record) => (
+        <RecordCard key={record.id} record={record} />
+      ))}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
