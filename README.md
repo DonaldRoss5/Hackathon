@@ -6,7 +6,7 @@ When planning a road trip travelers needs to know which national parks are in th
 
 ## Links
 
-- Live: https://YOUR-SITE.netlify.app
+- Live: https://usnationalparkshackathon.netlify.app
 - Repo: https://github.com/DonaldRoss5/Hackathon
 
 ## The plan
